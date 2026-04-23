@@ -1,0 +1,10 @@
+{
+    "name": "Генератор паролей",
+    "short_name": "PassGen",
+    "description": "Генератор паролей с push-уведомлениями",
+    "start_url": "/",
+    "display": "standalone",
+    "theme_color": "#1a1a2e",
+    "background_color": "#ffffff",
+    "orientation": "portrait"
+}

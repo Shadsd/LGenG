@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Генератор паролей</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PassGen">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🔐 Генератор паролей</h1>
+            <p class="subtitle">Push-уведомления в шторку</p>
+            
+            <!-- Поле с паролем -->
+            <div class="password-area">
+                <div class="password-box">
+                    <input type="text" id="password" readonly placeholder="Нажмите кнопку">
+                    <button id="copyBtn" class="copy-btn">📋</button>
+                </div>
+                <div class="strength-bar">
+                    <div id="strengthFill" class="strength-fill"></div>
+                </div>
+            </div>
+            
+            <!-- Настройки длины -->
+            <div class="setting">
+                <div class="setting-header">
+                    <span>Длина пароля</span>
+                    <span id="lengthValue" class="length-value">12</span>
+                </div>
+                <input type="range" id="lengthSlider" min="6" max="32" value="12" class="slider">
+            </div>
+            
+            <!-- Настройки символов -->
+            <div class="charsets">
+                <button class="charset-btn active" data-charset="uppercase">A-Z</button>
+                <button class="charset-btn active" data-charset="lowercase">a-z</button>
+                <button class="charset-btn active" data-charset="numbers">0-9</button>
+                <button class="charset-btn active" data-charset="symbols">!@#$%</button>
+            </div>
+            
+            <!-- Главная кнопка -->
+            <button id="generateBtn" class="generate-btn">
+                ✨ Сгенерировать пароль
+            </button>
+            
+            <!-- Блок уведомлений -->
+            <div class="notify-block">
+                <div class="notify-header">
+                    <span>🔔 Push-уведомления</span>
+                </div>
+                <div id="notifyStatus" class="notify-status">⏳ Проверка...</div>
+                <button id="notifyBtn" class="notify-btn">🔔 Включить уведомления</button>
+            </div>
+            
+            <!-- Блок установки -->
+            <div id="installBlock" style="display: none;" class="install-block">
+                <button id="installBtn" class="install-btn">📲 Установить приложение</button>
+            </div>
+            
+            <!-- История -->
+            <div class="history">
+                <div class="history-header">
+                    <span>📜 История паролей</span>
+                    <button id="clearHistoryBtn" class="clear-btn">🗑️</button>
+                </div>
+                <div id="historyList" class="history-list">
+                    <div class="empty-history">Нет паролей</div>
+                </div>
+            </div>
+            
+            <p class="footer-text">При генерации → уведомление в шторку</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
